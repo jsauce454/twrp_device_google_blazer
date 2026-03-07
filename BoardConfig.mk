@@ -164,7 +164,6 @@ TW_FRAMERATE := 120
 # Both Pixel 8 Pro (husky) and Pixel 10 Pro (deepspace) use the same UFS/USB controller addresses
 # This is consistent across Samsung Tensor architecture implementations
 VENDOR_CMDLINE := "dyndbg=\"func alloc_contig_dump_pages +p\" \
-        console=ttyS0,115200 \
         printk.devkmsg=on \
         swiotlb=noforce \
         cma_sysfs.experimental=Y \
@@ -177,9 +176,11 @@ VENDOR_CMDLINE := "dyndbg=\"func alloc_contig_dump_pages +p\" \
         disable_dma32=on \
         at24.write_timeout=100 \
         log_buf_len=1024K \
+        androidboot.usbcontroller=c400000.dwc3 \
         bootconfig"
 # USB controller address: Tensor platform standard (13200000.ufs)
-BOARD_BOOTCONFIG += androidboot.boot_devices=13200000.ufs
+BOARD_BOOTCONFIG += androidboot.boot_devices=3c400000.ufs
+BOARD_BOOTCONFIG += androidboot.usbcontroller=c400000.dwc3
 BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
 
 BOARD_HAS_LARGE_FILESYSTEM := true

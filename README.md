@@ -8,29 +8,39 @@
 
 ---
 
-## ⚠️ CRITICAL: Items Requiring Device Verification
+## ✅ Hardware Addresses VERIFIED (from actual Pixel 10 Pro device)
 
-This tree was ported from the husky (Pixel 8 Pro / zuma / Tensor G3) tree. The Pixel 10 Pro uses the **deepspace** platform (Tensor G5) which is **TSMC-fabricated** (not Samsung Exynos like zuma). Many hardware addresses are different and **MUST** be verified from actual device firmware before building.
+| Component | Address | Source |
+|-----------|---------|--------|
+| **UFS Controller** | `3c400000.ufs` | `/sys/devices/platform/3c400000.ufs` |
+| **USB Controller** | `c400000.dwc3` | `/sys/devices/platform/simple_usb_bus/c450000.usb3/c400000.dwc3` |
+| **Backlight** | `/sys/devices/platform/sswrp_dpu@ec00000/efd8000.dsi2host/efd8000.dsi2host.0/backlight/panel0-backlight` | sysfs dump |
+| **Touch Module** | `syna_touch.ko` | `lsmod` output |
+
+### Block Device Names (from /dev/block/by-name/)
+- Standard A/B partition scheme with slots `_a` and `_b`
+- `super` partition at `/dev/block/platform/3c400000.ufs/by-name/super`
+- `userdata` at `/dev/block/platform/3c400000.ufs/by-name/userdata`
+
+---
+
+## ⚠️ CRITICAL: Items Still Requiring Verification
+
+This tree was ported from the husky (Pixel 8 Pro / zuma / Tensor G3) tree. The Pixel 10 Pro uses the **deepspace** platform (Tensor G5) which is **TSMC-fabricated** (not Samsung Exynos like zuma).
 
 Search for `TODO_VERIFY` across all files to find every item that needs attention.
 
-### Hardware Addresses (MUST be updated)
-- **UFS controller**: Currently `13200000.ufs` (from zuma). The deepspace UFS base address is unknown.
-- **USB controller**: Currently `11210000.dwc3` (from zuma). The deepspace USB DWC3 address is unknown.
-- **UART console**: Was `0x10A00000` / `ttySAC0` on zuma. Unknown on deepspace.
+### Hardware Updates Made
+- ✅ UFS controller: Updated from `13200000.ufs` (zuma) to `3c400000.ufs` (deepspace)
+- ✅ USB controller: Updated from `11210000.dwc3` (zuma) to `c400000.dwc3` (deepspace)
+- ✅ fstab block paths: Updated to use `3c400000.ufs`
 
-### How to determine correct addresses
-1. Boot the stock Pixel 10 Pro firmware
-2. Via ADB: `cat /proc/device-tree/...` or `ls /sys/devices/platform/` to find UFS/USB base addresses
-3. Extract vendor_boot and check the device tree blob (DTB) for peripheral addresses
-4. Check `fstab.*` in the vendor partition for block device paths
-
-### Other TODO_VERIFY items
-- **Super partition size** (`OF_DYNAMIC_FULL_SIZE` in `ofox_vars.sh`)
-- **Touch modules** (unknown for deepspace — must extract from `vendor_dlkm`)
-- **Brightness sysfs path** (may differ from zuma)
-- **CPU variant** for dalvik (`cortex-a76` is a placeholder from zuma)
-- **Kernel and DTB** prebuilts must be extracted from actual blazer firmware
+### Still TODO
+- **Touch modules**: `syna_touch` identified but needs verification in recovery
+- **Kernel and DTB**: Prebuilts must be extracted from actual blazer firmware
+- **Screen resolution**: Verify TARGET_SCREEN_WIDTH/HEIGHT
+- **Brightness values**: Verify TW_MAX_BRIGHTNESS matches actual hardware
+- **Super partition size**: Verify OF_DYNAMIC_FULL_SIZE matches actual device
 
 ---
 
